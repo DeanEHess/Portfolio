@@ -163,6 +163,84 @@
     .data-menu-item { font-size:15px; padding:12px; border-radius:10px; }
     .data-menu-item:active { background:#3a3a42; }
     #tutorial-bubble { border:none; border-radius:20px; }
+      /* ── lucianLabs UX/UI 요소(#097 #299 #158 #163 #096) · MIT License (c) 2026 Seokwoooo ──
+       --ux-* 토큰을 이 앱의 다크 테마 변수에 연결한다. 앱이 다크 하나만 쓰므로 다크 값만 둔다 */
+    .ux-tok { --ux-surface:var(--card); --ux-surface-2:#26262c; --ux-surface-3:#34343c; --ux-ink:var(--text); --ux-ink-2:var(--muted-3); --ux-ink-3:var(--muted-1);
+      --ux-line:var(--border); --ux-line-2:#3a3a42; --ux-accent:var(--accent); --ux-up:var(--up); --ux-dn:var(--down); --ux-warn:#f59e0b; --ux-danger:#e11d48;
+      --ux-ease:cubic-bezier(.2,.8,.2,1); --ux-spring:cubic-bezier(.34,1.45,.64,1); }
+    /* #097 도넛 범례 버튼 */
+    .u097-it { display:flex; align-items:center; gap:8px; width:100%; min-height:34px; padding:0 10px; margin-bottom:5px; border:0; border-radius:11px; background:#26262c; color:var(--text); font-size:11.5px; font-weight:700; text-align:left; cursor:pointer; transition:background-color .2s, opacity .25s, transform .3s cubic-bezier(.34,1.45,.64,1); }
+    .u097-it:hover { background:#34343c; }
+    .u097-it:active { transform:scale(.96); }
+    .u097-it i { width:10px; height:10px; flex:none; border-radius:3px; background:var(--c); box-shadow:inset 0 0 0 2px var(--c); transition:background-color .25s; }
+    .u097-it span { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .u097-it small { font-size:11px; font-weight:700; color:#b0b0ba; font-variant-numeric:tabular-nums; }
+    .u097-it[aria-pressed="false"] { opacity:.5; }
+    .u097-it[aria-pressed="false"] i { background:transparent; }
+    .u097-it[aria-pressed="false"] span { text-decoration:line-through; }
+    .u097-it:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    /* #299 비중 한도 */
+    .u299 { overflow:hidden; }
+    .u299-wn { display:flex; align-items:center; gap:8px; padding:9px 12px; border-radius:13px; background:color-mix(in srgb,#f59e0b 16%,var(--card)); box-shadow:inset 0 0 0 1px color-mix(in srgb,#f59e0b 40%,transparent); color:#fbbf24; font-size:11.5px; font-weight:800; max-height:0; padding-block:0; margin-bottom:0; opacity:0; transform:translateY(-150%); transition:transform .45s cubic-bezier(.3,1.3,.5,1), opacity .3s, max-height .3s, padding .3s, margin .3s; }
+    .u299.is-warn .u299-wn { max-height:60px; padding-block:9px; margin-bottom:12px; opacity:1; transform:none; }
+    .u299-wn i { flex:none; width:16px; height:16px; border-radius:50%; background:#f59e0b; color:#fff; font-style:normal; font-size:10px; font-weight:900; display:grid; place-items:center; }
+    .u299-hd { margin-bottom:4px; }
+    .u299-rw { position:relative; padding:10px 0 12px; }
+    .u299-rw + .u299-rw { border-top:1px solid var(--border); }
+    .u299-tp { display:flex; align-items:baseline; gap:6px; font-size:12px; font-weight:800; }
+    .u299-tp > span:first-child { color:#8d8d98; font-size:11px; }
+    .u299-tp > span:last-child { margin-left:auto; font-size:11px; font-weight:700; color:#8d8d98; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .u299-tp > span:last-child b { color:var(--text); font-weight:900; }
+    .u299-tr { position:relative; height:10px; margin-top:8px; border-radius:5px; background:#34343c; }
+    .u299-fl { position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--accent); transition:width .6s cubic-bezier(.3,1,.4,1), background .4s; }
+    .u299-fl.is-hi { background:#f59e0b; }
+    .u299-fl.is-max { background:#e11d48; }
+    .u299-lm { position:absolute; top:-3px; width:2px; height:16px; border-radius:1px; background:#b0b0ba; }
+    .u299-ov { display:block; margin-top:5px; font-size:10.5px; font-weight:850; color:#f59e0b; }
+    .u299-ov.is-max { color:#fb7185; }
+    /* #158 손익 다리 */
+    .u158-lg { display:flex; align-items:flex-end; gap:6px; height:176px; padding-top:22px; border-bottom:1px solid #3a3a42; }
+    .u158-st { position:relative; flex:1; min-width:0; height:132px; margin-bottom:22px; }
+    .u158-st > span { position:absolute; left:50%; bottom:-20px; transform:translateX(-50%); font-size:10.5px; color:#8d8d98; white-space:nowrap; }
+    .u158-bk { position:absolute; left:0; right:0; border-radius:5px; background:#4b5563; transition:bottom .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+    .u158-bk.up { background:var(--up); } .u158-bk.dn { background:var(--down); } .u158-bk.tot { background:#6b7280; }
+    .u158-bk b { position:absolute; left:50%; bottom:calc(100% + 3px); transform:translateX(-50%); font-size:10px; font-weight:800; color:var(--text); white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .u158-st.dim .u158-bk { opacity:.25; }
+    .u158 [data-bridge-dep][aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+    /* #163 목표 눈금 */
+    .u163-bl { position:relative; height:22px; margin-top:6px; border-radius:4px; background:linear-gradient(90deg,#26262c 0 60%,#2f2f36 60% 85%,#3a3a42 85%); overflow:visible; }
+    .u163-bar { position:absolute; left:0; top:7px; height:8px; border-radius:3px; transition:width .5s cubic-bezier(.2,.8,.2,1); }
+    .u163-tg { position:absolute; top:2px; width:3px; height:18px; margin-left:-1.5px; border-radius:2px; background:var(--text); }
+    /* #096 총자산 추이 */
+    .u096 { --c:var(--up); }
+    .u096.dn { --c:var(--down); }
+    .u096-h small { display:block; font-size:12px; font-weight:700; color:#8d8d98; }
+    .u096-p { display:block; margin-top:4px; font-size:24px; font-weight:850; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+    .u096-d { display:flex; gap:6px; margin-top:2px; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .u096-d b { color:var(--c); transition:color .3s; } .u096-d span { color:#8d8d98; }
+    .u096-ch { position:relative; height:200px; margin:6px -6px 0; touch-action:pan-y; cursor:crosshair; outline:none; }
+    .u096-ch:focus-visible { box-shadow:inset 0 0 0 2px var(--accent); border-radius:10px; }
+    .u096-ch svg { display:block; width:100%; height:100%; overflow:visible; }
+    .u096-base { fill:none; stroke:#8d8d98; stroke-opacity:.35; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+    .u096-line { fill:none; stroke:var(--c); stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round; transition:stroke .3s; }
+    .u096-gd stop { stop-color:var(--c); transition:stop-color .3s; }
+    .u096-ref { stroke:#8d8d98; stroke-opacity:.5; stroke-width:1; stroke-dasharray:2 4; }
+    .u096-cur { stroke:#8d8d98; stroke-width:1; opacity:0; transition:opacity .2s; }
+    .u096.scrub .u096-cur { opacity:.6; }
+    .u096-dot { fill:var(--c); stroke:var(--card); stroke-width:2.5; transition:fill .3s; }
+    .u096-ring { fill:none; stroke:var(--c); stroke-width:2; transform-box:fill-box; transform-origin:center; animation:u096-pulse 1.8s ease-out infinite; }
+    .u096.scrub .u096-ring { animation:none; opacity:0; }
+    @keyframes u096-pulse { from { transform:scale(1); opacity:.7; } to { transform:scale(3.2); opacity:0; } }
+    .u096-tag { position:absolute; top:2px; left:0; height:22px; padding:0 8px; border-radius:7px; display:flex; align-items:center; background:var(--text); color:var(--bg); font-size:11px; font-weight:800; white-space:nowrap; pointer-events:none; transform:translateX(var(--tx,0)); opacity:0; transition:opacity .2s; }
+    .u096.scrub .u096-tag { opacity:1; }
+    .u096-rg { position:relative; display:flex; margin-top:10px; padding:3px; border-radius:13px; background:#26262c; }
+    .u096-rg::before { content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px) / 4); border-radius:10px; background:var(--card); box-shadow:0 1px 4px -1px rgba(0,0,0,.6); transform:translateX(calc(var(--k,0) * 100%)); transition:transform .45s cubic-bezier(.34,1.45,.64,1); }
+    .u096-rg button { position:relative; flex:1; height:30px; border:0; padding:0; background:transparent; font-size:12px; font-weight:800; color:#8d8d98; cursor:pointer; transition:color .2s; }
+    .u096-rg button[aria-pressed="true"] { color:var(--text); }
+    .u096-rg button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; border-radius:10px; }
+    @media (prefers-reduced-motion:reduce) {
+      .ux-tok, .ux-tok *, .u097-it { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -630,6 +708,7 @@ catch(e) { curProfile = "기본"; }
 function switchProfile(name) {
   curProfile = name;
   localStorage.setItem(PROFILE_CUR_KEY, name);
+  delete ST.limits; delete ST.daily; // 프로필마다 따로 두는 새 필드 — 이전 프로필 값이 남지 않게 지운다
   try { Object.assign(ST, JSON.parse(localStorage.getItem(profileKey(name)) || JSON.stringify(DEFAULT_DATA))); }
   catch { Object.assign(ST, JSON.parse(JSON.stringify(DEFAULT_DATA))); }
   if (!ST.goals) ST.goals = JSON.parse(JSON.stringify(DEFAULT_DATA.goals));
@@ -1012,6 +1091,7 @@ async function fetchAll() {
       }
     }
     saveDataLocalOnly();
+    recordDaily();
     // 개별 청크 요청은 전부 .catch()로 감싸져 있어서 전부 실패해도 여기까지 예외 없이 도달함 —
     // 그래서 별도로 "기대한 종목 수 대비 실제로 가격을 받아온 종목 수"를 확인해서, 하나도 못 받아왔으면
     // (일부만 델리스팅 등으로 빠진 정상적인 경우와 구분) 갱신 실패로 표시해줌
@@ -1096,8 +1176,11 @@ function buildTradesMarkdown() {
     if (m !== month) { month = m; L.push("## " + (m || "날짜 없음"), ""); }
     const kind = TRADE_TYPE_KO[tr.type] || tr.type;
     L.push("### " + (tr.date||"") + " · " + kind + " · " + (it.t||"") + (it.n ? " " + it.n : "") + " (" + a.name + ")");
-    if (tr.type === "dividend") L.push("- 금액: " + (tr.amount ?? ""));
-    else L.push("- 수량 " + (tr.qty ?? "") + " · 단가 " + (tr.price ?? "") + (tr.pnl != null && tr.type === "sell" ? " · 실현손익 " + Math.round(tr.pnl*100)/100 : ""));
+    // 사람이 읽는 파일이라 금액은 소수 둘째 자리, 수량은 여섯째 자리까지만 적는다(원본 숫자는 .json에 그대로 남는다)
+    const r2 = v => typeof v === "number" && isFinite(v) ? Math.round(v*100)/100 : (v ?? "");
+    const r6 = v => typeof v === "number" && isFinite(v) ? Math.round(v*1e6)/1e6 : (v ?? "");
+    if (tr.type === "dividend") L.push("- 금액: " + r2(tr.amount));
+    else L.push("- 수량 " + r6(tr.qty) + " · 단가 " + r2(tr.price) + (tr.pnl != null && tr.type === "sell" ? " · 실현손익 " + r2(tr.pnl) : ""));
     if (oneLine(tr.thesis)) L.push("- 근거: " + oneLine(tr.thesis));
     if (oneLine(tr.memo)) L.push("- 메모: " + oneLine(tr.memo));
     L.push("");
@@ -1510,17 +1593,17 @@ function buildDonutSVG(segs, total, cx, cy, R, r, interactive) {
 }
 function buildDonutCard(items, title) {
   if (!items.length) return "";
-  const total=items.reduce((s,x)=>s+x.v,0); if(!total) return "";
-  const segs=items.map((x,i)=>({l:x.l,v:x.v,c:x.c||COLORS[i%COLORS.length]}));
+  const all=items.map((x,i)=>({l:x.l,v:x.v,c:x.c||COLORS[i%COLORS.length]}));
+  // #097: 범례에서 뺀 항목을 제외하고 나머지로 비중을 다시 나눈다
+  const segs=all.filter(x=>!donutIsOut(title,x.l));
+  const total=segs.reduce((s,x)=>s+x.v,0); if(!total) return "";
   const paths=buildDonutSVG(segs,total,90,90,75,45,true);
   const isSector=title.includes("섹터");
-  const legend=segs.map(seg=>
-    '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">'
-    +'<div style="width:8px;height:8px;border-radius:2px;background:'+seg.c+';flex-shrink:0"></div>'
-    +'<span style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0">'+seg.l+'</span>'
-    +'<span style="font-size:11px;font-weight:700;color:#b0b0ba;flex-shrink:0;white-space:nowrap">'+(seg.v/total*100).toFixed(1)+'%</span>'
-    +'</div>'
-  ).join("");
+  const outCnt=all.length-segs.length;
+  const legend=all.map(seg=>{ const out=donutIsOut(title,seg.l);
+    return '<button type="button" class="u097-it" style="--c:'+seg.c+'" data-donut-excl="'+uxEsc(title)+'" data-donut-key="'+uxEsc(seg.l)+'" aria-pressed="'+(!out)+'" title="눌러서 '+(out?'다시 넣기':'빼고 보기')+'">'
+      +'<i></i><span>'+seg.l+'</span><small>'+(out?'제외':(seg.v/total*100).toFixed(1)+'%')+'</small></button>'; }).join("")
+    +(outCnt?'<div style="font-size:10.5px;color:#8d8d98;margin-top:2px">'+outCnt+'개를 빼고 다시 나눈 비중이에요</div>':'');
   return '<div class="card" style="margin-top:4px">'
     +'<div class="card-title" style="margin-bottom:12px">'+title+'</div>'
     +'<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">'
@@ -2005,8 +2088,10 @@ function buildGoals(tot) {
     if(isExpired && goals.slice(i+1).some(x=>x.year<curYear)) return ""; // 지난 목표는 가장 최근 것 하나만
     return '<div style="margin-bottom:12px">'
       +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span>'+icon+'</span><span style="font-size:12px;color:#b0b0ba;width:36px">'+g.year+'</span><span style="font-size:12px;font-weight:600;flex:1">'+ts+'</span><span style="font-size:12px;font-weight:700;color:'+col+'">'+pct+'%</span>'+(isExpired&&!isAchieved?'<span style="font-size:10px;color:#f59e0b">기간종료</span>':"")+'</div>'
-      +'<div style="height:6px;background:#1d1d22;border-radius:3px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+bar+';border-radius:3px;transition:width 0.5s"></div></div>'
-      +(isCurrent||isExpired?'<div style="font-size:10px;color:#63636e;margin-top:3px;text-align:right">'+(isExpired?'종료시 ':'현재 ')+won(val)+(isExpired&&!isAchieved?' · '+won(g.target-(g.snapshot||0))+" 미달":'')+'</div>':"")
+      // #163 실적 눈금: 목표선을 세로 눈금으로 두고 막대가 그 선을 넘어가게 그린다(목표를 넘으면 넘은 만큼 보인다)
+      +(()=>{ const scale=Math.max(g.target,val)*1.08, bw=val/scale*100, tg=g.target/scale*100;
+        return '<div class="u163-bl" role="img" aria-label="'+g.year+'년 목표 '+ts+', 현재 '+Math.round(val/g.target*100)+'%"><div class="u163-bar" style="width:'+bw.toFixed(1)+'%;background:'+bar+'"></div><div class="u163-tg" style="left:'+tg.toFixed(1)+'%"></div></div>'; })()
+      +(isCurrent||isExpired?'<div style="font-size:10px;color:#63636e;margin-top:3px;text-align:right">'+(isExpired?'종료시 ':'현재 ')+won(val)+(isExpired&&!isAchieved?' · '+won(g.target-(g.snapshot||0))+" 미달":(!isExpired&&val<g.target?' · 목표까지 '+won(g.target-val):(val>=g.target?' · 목표보다 '+won(val-g.target)+' 많음':'')))+'</div>':"")
       +'</div>';
   }).join("");
   const editRows=editMode?goals.map(g=>'<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><input class="inp inp-r" type="number" style="width:60px" data-gf="year" data-gid="'+g.id+'" value="'+g.year+'"/><input class="inp inp-r" type="number" style="flex:1" data-gf="target" data-gid="'+g.id+'" value="'+g.target+'"/><button class="del-btn" data-gdel="'+g.id+'">✕</button></div>').join("")+'<button class="add-btn" id="btn-add-goal">+ 목표 추가</button>':"";
@@ -2026,6 +2111,255 @@ function buildDonutSwitch(key, a, b) {
   const seg = '<span style="display:inline-flex;gap:4px">'+[a,b].map((x,i)=>'<button class="btn-sm" data-donut-mode="'+key+'" data-donut-val="'+i+'" style="padding:3px 10px;font-size:12px;'+(i===cur?'background:#3182f6;color:#fff;border-color:#3182f6':'')+'">'+x.label+'</button>').join("")+'</span>';
   return buildDonutCard(pick.items, pick.title).replace('>'+pick.title+'</div>', '>'+seg+'</div>');
 }
+
+// ─── lucianLabs UX/UI 요소 이식(#097 #299 #158 #163 #096) ─────────────────
+// Lucian UX/UI Prompt #097 #299 #158 #163 #096 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+// 데이터는 이 앱의 저장값(ST)만 쓰고, 외부로 보내는 것은 없다.
+
+const uxEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const ymd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const wonShort = v => { const a=Math.abs(v), sg=v<0?"-":""; return a>=1e8 ? sg+(a/1e8).toFixed(a>=1e9?1:2)+"억" : a>=1e4 ? sg+Math.round(a/1e4).toLocaleString("ko-KR")+"만" : sg+Math.round(a).toLocaleString("ko-KR"); };
+
+// 달러 자산(USD): 미국 종목 평가액 + 달러 예수금. 환율 효과를 나누는 데 쓴다
+function usdAssetsUsd() {
+  if (!usdKrw) return 0;
+  let krw = 0;
+  for (const acc of ST.accounts) {
+    for (const it of acc.items) if (it.q && itemMarket(it, acc.type) === "us") krw += itemValBest(it, acc.type) || 0;
+    if (acc.type === "mixed") krw += (acc.cashUsd||0) * usdKrw;
+    else if (acc.type === "us") krw += (acc.cash||0) * usdKrw;
+  }
+  return krw / usdKrw;
+}
+
+// 시세를 받은 뒤 오늘 총자산을 기록한다. 기기 안에만 저장하고(saveDataLocalOnly) 클라우드 저장 횟수는 늘리지 않는다
+function recordDaily() {
+  try {
+    if (!usdKrw || hasUnknownPricedHoldings(ST.accounts)) return;
+    const t = Math.round(grandTotal()); if (!(t > 0)) return;
+    const d = ymd(new Date()), rec = { d, t, fx: usdKrw, u: Math.round(usdAssetsUsd()*100)/100 };
+    const last = ST.daily[ST.daily.length-1];
+    if (last && last.d === d) Object.assign(last, rec); else ST.daily.push(rec);
+    ST.daily.sort((a,b)=>a.d.localeCompare(b.d));
+    if (ST.daily.length > 800) ST.daily.splice(0, ST.daily.length - 800);
+    const m = d.slice(0,7), snap = (ST.snapshots||[]).find(x=>x.month===m);
+    if (snap) snap.total = t; else (ST.snapshots = ST.snapshots||[]).push({ month:m, total:t });
+    saveDataLocalOnly();
+  } catch (e) {}
+}
+
+// 기간 안(시작일 다음 날부터 오늘까지) 입금과 배당을 원화로 합친다. 계좌 사이 이체는 서로 지워지고, 환전과 과거기록은 뺀다
+function flowsSince(startD) {
+  let dep = 0, div = 0;
+  const fx = usdKrw || 0;
+  for (const acc of ST.accounts) {
+    if (acc.type === "cash") continue;
+    for (const dp of (acc.deposits||[])) {
+      if (!dp.date || dp.date <= startD || dp.type === "fx-convert" || dp.historicalOnly) continue;
+      const v = Number(dp.amount)||0;
+      dep += acc.type === "mixed" && dp.ccy === "usd" ? v*fx : v;
+    }
+    for (const it of acc.items) for (const tr of (it.trades||[])) {
+      if (tr.type !== "dividend" || !tr.date || tr.date <= startD) continue;
+      const v = Number(tr.amount)||0;
+      div += itemMarket(it, acc.type) === "us" ? v*fx : v;
+    }
+  }
+  return { dep, div };
+}
+
+// ── #097 도넛: 범례를 누르면 그 항목을 빼고 나머지로 비중을 다시 나눈다(이 기기에서만 기억) ──
+const donutExcl = {};
+function donutIsOut(title, label) { return !!(donutExcl[title] && donutExcl[title][label]); }
+
+// ── #299 비중 한도 ──
+function limitScope(l) { return l.acc === "all" ? ST.accounts : ST.accounts.filter(a => a.id === l.acc); }
+function limitWeight(l) {
+  const accs = limitScope(l); const tot = accs.reduce((s,a)=>s+accTotal(a),0); if (!tot) return null;
+  const keys = String(l.keys||"").split(",").map(k=>k.trim().toUpperCase()).filter(Boolean);
+  let v = 0;
+  for (const acc of accs) {
+    if (keys.includes("예수금")) v += acctCashKrw(acc);
+    for (const it of acc.items) if (it.q && keys.includes(String(it.t||"").toUpperCase())) v += itemValBest(it, acc.type) || 0;
+  }
+  return v / tot * 100;
+}
+function buildLimitsCard() {
+  const L = ST.limits || [];
+  if (!L.length && !editMode) return "";
+  if (editMode) {
+    const opts = sel => '<option value="all"'+(sel==="all"?" selected":"")+'>전체 자산</option>'+ST.accounts.map(a=>'<option value="'+uxEsc(a.id)+'"'+(sel===a.id?" selected":"")+'>'+a.name+'</option>').join("");
+    const rows = L.map(l => '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;flex-wrap:wrap">'
+      +'<select class="inp" style="flex:1 1 110px" data-lim-f="acc" data-lim-id="'+l.id+'">'+opts(l.acc)+'</select>'
+      +'<input class="inp" style="flex:1 1 100px" placeholder="종목 (예: NVO 또는 예수금,SGOV)" data-lim-f="keys" data-lim-id="'+l.id+'" value="'+uxEsc(l.keys)+'"/>'
+      +'<select class="inp" style="width:74px" data-lim-f="kind" data-lim-id="'+l.id+'"><option value="max"'+(l.kind!=="min"?" selected":"")+'>상한</option><option value="min"'+(l.kind==="min"?" selected":"")+'>하한</option></select>'
+      +'<input class="inp inp-r" type="number" style="width:64px" data-lim-f="pct" data-lim-id="'+l.id+'" value="'+(Number(l.pct)||"")+'"/><span style="font-size:12px;color:#8d8d98">%</span>'
+      +'<button class="del-btn" data-lim-del="'+l.id+'">✕</button></div>').join("");
+    return '<div class="card ux-tok u299" style="margin-bottom:12px"><div class="card-hdr"><span class="card-title">🚦 비중 한도</span></div>'
+      +'<div style="font-size:11px;color:#8d8d98;margin-bottom:10px">종목 상한(예: 한 종목 30% 이하)이나 현금 하한(예: 예수금,SGOV 10% 이상)을 적어 두면, 한도에 가까워질 때 막대 색이 바뀝니다.</div>'
+      +rows+'<button class="add-btn" id="btn-add-limit">+ 한도 추가</button></div>';
+  }
+  let warn = 0;
+  const rows = L.map(l => {
+    const w = limitWeight(l), pct = Number(l.pct)||0; if (w == null || !pct) return "";
+    const isMin = l.kind === "min";
+    let fill, mark, st = "";
+    if (isMin) { fill = Math.min(100, w/(pct*1.5)*100); mark = 100/1.5; if (w < pct) st = "is-max"; else if (w < pct*1.2) st = "is-hi"; }
+    else { fill = Math.min(100, w/pct*100); mark = 100; if (w >= pct) st = "is-max"; else if (w >= pct*0.8) st = "is-hi"; }
+    if (st) warn++;
+    const scope = l.acc === "all" ? "전체" : (ST.accounts.find(a=>a.id===l.acc)?.name || "?");
+    const word = isMin ? (st==="is-max" ? "하한 아래" : st ? "하한 가까움" : "") : (st==="is-max" ? "상한 넘음" : st ? "상한 가까움" : "");
+    return '<div class="u299-rw" title="'+uxEsc(l.keys)+' '+w.toFixed(1)+'%">'
+      +'<div class="u299-tp">'+uxEsc(l.keys)+' <span style="font-weight:600">· '+scope+'</span><span><b>'+w.toFixed(1)+'%</b> / '+(isMin?"하한 ":"상한 ")+pct+'%</span></div>'
+      +'<div class="u299-tr"><div class="u299-fl '+st+'" style="width:'+fill.toFixed(1)+'%"></div><div class="u299-lm" style="left:calc('+mark.toFixed(1)+'% - 1px)"></div></div>'
+      +(word?'<span class="u299-ov is-on '+st+'">'+word+'</span>':'')
+      +'</div>';
+  }).join("");
+  if (!rows) return "";
+  return '<div class="card ux-tok u299'+(warn?" is-warn":"")+'" style="margin-bottom:12px">'
+    +'<div class="u299-wn" role="status"><i>!</i>한도에 가깝거나 넘은 항목이 '+warn+'개 있어요</div>'
+    +'<div class="u299-hd"><span class="card-title">🚦 비중 한도</span></div><div class="u299-ls">'+rows+'</div></div>';
+}
+
+// ── #158 이번 달 손익 다리 ──
+let bridgeNoDep = false;
+function buildBridgeCard() {
+  const D = ST.daily || [], tot = grandTotal();
+  if (!usdKrw || !tot) return "";
+  const today = ymd(new Date()), m = today.slice(0,7);
+  const prev = [...D].reverse().find(x => x.d.slice(0,7) < m);
+  const first = D.find(x => x.d.slice(0,7) === m && x.d < today);
+  const start = prev || first;
+  const head = '<div class="card-hdr"><span class="card-title">🧱 이번 달 자산 변화</span>'
+    +(start?'<button class="btn-sm" data-bridge-dep aria-pressed="'+bridgeNoDep+'" style="padding:3px 10px;font-size:12px">입금 빼고 보기</button>':'')+'</div>';
+  if (!start) return '<div class="card ux-tok u158" style="margin-bottom:12px">'+head+'<div style="font-size:12px;color:#8d8d98;line-height:1.6">총자산 기록이 오늘부터 쌓입니다. 내일부터 이번 달 변화를 입금, 배당, 환율, 평가손익으로 나눠 보여 줘요.</div></div>';
+  const { dep, div } = flowsSince(start.d);
+  const fxEff = (start.u||0) * (usdKrw - (start.fx||usdKrw));
+  const pl = tot - start.t - dep - div - fxEff;
+  const steps = [
+    { k:"start", l: prev ? "지난달 말" : start.d.slice(5).replace("-","/")+" 기록", v:start.t, total:true },
+    { k:"dep", l:"입금", v:dep, dim:bridgeNoDep },
+    { k:"div", l:"배당", v:div },
+    { k:"fx", l:"환율", v:fxEff },
+    { k:"pl", l:"평가손익", v:pl },
+  ];
+  const endV = start.t + (bridgeNoDep?0:dep) + div + fxEff + pl;
+  steps.push({ k:"end", l: bridgeNoDep ? "입금 빼면" : "지금", v:endV, total:true });
+  // 막대 높이: 변화가 총액에 비해 작아서 바닥을 잘라(축 일부 생략) 차이가 보이게 한다
+  let run = start.t; const levels = [run];
+  steps.slice(1,-1).forEach(s => { if (!s.dim) run += s.v; levels.push(run); });
+  const lo = Math.min(...levels, endV), hi = Math.max(...levels, endV), span = Math.max(hi-lo, hi*0.01);
+  const floor = Math.max(0, lo - span*0.6), H = 132, y = v => (v-floor)/(hi-floor)*H;
+  run = start.t;
+  const cols = steps.map(s => {
+    let b0, b1, cls;
+    if (s.total) { b0 = 0; b1 = y(s.v); cls = "tot"; }
+    else { const a = run, b = run + (s.dim?0:s.v); b0 = y(Math.min(a,b)); b1 = y(Math.max(a,b)); cls = s.v>=0?"up":"dn"; if (!s.dim) run = b; }
+    const h = Math.max(2, b1-b0);
+    const val = s.total ? wonShort(s.v) : (s.v>=0?"+":"")+wonShort(s.v);
+    return '<div class="u158-st'+(s.dim?" dim":"")+'"><div class="u158-bk '+cls+'" style="bottom:'+b0.toFixed(1)+'px;height:'+h.toFixed(1)+'px"><b>'+val+'</b></div><span>'+s.l+'</span></div>';
+  }).join("");
+  const note = bridgeNoDep ? "입금을 빼면 이번 달 실제 성과는 "+(endV-start.t>=0?"+":"")+wonShort(endV-start.t)+"원이에요." : "이번 달 자산은 "+(tot-start.t>=0?"+":"")+wonShort(tot-start.t)+"원 바뀌었고, 그중 입금이 "+(dep>=0?"+":"")+wonShort(dep)+"원이에요.";
+  return '<div class="card ux-tok u158" style="margin-bottom:12px">'+head
+    +'<div class="u158-lg">'+cols+'</div>'
+    +'<div style="font-size:11px;color:#8d8d98;margin-top:8px;line-height:1.55">'+note+' 막대 아래쪽은 잘라서 차이만 보여 줘요. 환율 효과는 기록 시점 달러 자산에 환율 변화를 곱한 추정치예요.</div></div>';
+}
+
+// ── #096 총자산 추이(훑으면 그날 금액) ──
+let trendRange = 1; // 0:1달 1:3달 2:1년 3:전체
+function trendPoints() {
+  const D = (ST.daily||[]).map(x=>({d:x.d, v:x.t}));
+  const days = [31, 92, 366, 100000][trendRange];
+  const from = ymd(new Date(Date.now() - days*864e5));
+  return D.filter(x => x.d >= from);
+}
+function buildTrendCard() {
+  const P = trendPoints(), all = ST.daily||[];
+  if (!all.length) return "";
+  const rg = '<div class="u096-rg" style="--k:'+trendRange+'">'+["1달","3달","1년","전체"].map((l,i)=>'<button type="button" data-trend="'+i+'" aria-pressed="'+(i===trendRange)+'">'+l+'</button>').join("")+'</div>';
+  if (P.length < 2) return '<div class="card ux-tok u096" style="margin-bottom:12px"><div class="u096-h"><small>📈 총자산 추이</small></div><div style="font-size:12px;color:#8d8d98;margin:10px 0;line-height:1.6">하루 한 번 총자산을 기록해요. 이틀 치가 쌓이면 선이 그려져요.</div>'+rg+'</div>';
+  const first = P[0].v, last = P[P.length-1].v, dn = last < first;
+  const ch = last-first, chp = first ? ch/first*100 : 0;
+  return '<div class="card ux-tok u096'+(dn?" dn":"")+'" style="margin-bottom:12px" data-trend-pts="'+uxEsc(JSON.stringify(P))+'">'
+    +'<div class="u096-h"><small>📈 총자산 추이</small><b class="u096-p">'+won(last)+'</b>'
+    +'<div class="u096-d"><b>'+(ch>=0?"+":"")+wonShort(ch)+' ('+(chp>=0?"+":"")+chp.toFixed(1)+'%)</b><span>'+P[P.length-1].d.slice(2).replace(/-/g,".")+'</span></div></div>'
+    +'<div class="u096-ch" tabindex="0" role="img" aria-label="총자산 추이 선. 좌우 화살표로 날짜를 옮겨 금액을 봅니다."><svg></svg><div class="u096-tag"></div></div>'
+    +rg+'</div>';
+}
+// 선 그리기와 훑기: 렌더 뒤마다 붙인다
+function mountTrend() {
+  document.querySelectorAll(".u096[data-trend-pts]").forEach(card => {
+    const P = JSON.parse(card.dataset.trendPts||"[]"); if (P.length < 2) return;
+    const ch = card.querySelector(".u096-ch"), svg = ch.querySelector("svg"), tag = ch.querySelector(".u096-tag");
+    const pEl = card.querySelector(".u096-p"), dEl = card.querySelector(".u096-d");
+    const draw = () => {
+      const W = ch.clientWidth || 320, H = ch.clientHeight || 200, pad = 14, top = 28, bot = 18;
+      const vs = P.map(p=>p.v), lo = Math.min(...vs), hi = Math.max(...vs), sp = (hi-lo)||hi*0.01||1;
+      const X = i => pad + i/(P.length-1)*(W-pad*2), Y = v => top + (1-(v-lo)/sp)*(H-top-bot);
+      const pts = P.map((p,i)=>[X(i),Y(p.v)]);
+      const path = "M"+pts.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L");
+      const area = path+"L"+pts[pts.length-1][0].toFixed(1)+","+(H-bot)+"L"+pts[0][0].toFixed(1)+","+(H-bot)+"Z";
+      const yRef = Y(P[0].v).toFixed(1);
+      svg.setAttribute("viewBox","0 0 "+W+" "+H);
+      svg.innerHTML = '<defs><linearGradient id="u096g" x1="0" y1="0" x2="0" y2="1" class="u096-gd"><stop offset="0" stop-opacity=".28"/><stop offset="1" stop-opacity="0"/></linearGradient><clipPath id="u096c"><rect class="u096-clip" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>'
+        +'<line class="u096-ref" x1="'+pad+'" x2="'+(W-pad)+'" y1="'+yRef+'" y2="'+yRef+'"/>'
+        +'<path class="u096-base" d="'+path+'"/>'
+        +'<g clip-path="url(#u096c)"><path d="'+area+'" fill="url(#u096g)"/><path class="u096-line" d="'+path+'"/></g>'
+        +'<line class="u096-cur" x1="0" x2="0" y1="'+top+'" y2="'+(H-bot)+'"/>'
+        +'<circle class="u096-ring" r="4"/><circle class="u096-dot" r="4.5"/>';
+      const clip = svg.querySelector(".u096-clip"), cur = svg.querySelector(".u096-cur"), dot = svg.querySelector(".u096-dot"), ring = svg.querySelector(".u096-ring");
+      let idx = P.length-1;
+      const set = (i, scrub) => {
+        idx = Math.max(0, Math.min(P.length-1, i));
+        const [x,yv] = pts[idx];
+        clip.setAttribute("width", Math.max(0,x).toFixed(1));
+        cur.setAttribute("x1",x); cur.setAttribute("x2",x);
+        dot.setAttribute("cx",x); dot.setAttribute("cy",yv); ring.setAttribute("cx",x); ring.setAttribute("cy",yv);
+        card.classList.toggle("scrub", !!scrub);
+        const v = P[idx].v, c = v - P[0].v, cp = P[0].v ? c/P[0].v*100 : 0;
+        card.classList.toggle("dn", c < 0);
+        pEl.textContent = won(v);
+        dEl.innerHTML = '<b>'+(c>=0?"+":"")+wonShort(c)+' ('+(cp>=0?"+":"")+cp.toFixed(1)+'%)</b><span>'+P[idx].d.slice(2).replace(/-/g,".")+'</span>';
+        tag.textContent = P[idx].d.slice(5).replace("-","/")+" · "+wonShort(v);
+        const tw = tag.offsetWidth || 90; tag.style.setProperty("--tx", Math.max(0, Math.min(W-tw, x-tw/2))+"px");
+      };
+      set(P.length-1, false);
+      const at = e => { const r = ch.getBoundingClientRect(); const x = (e.clientX - r.left) * (W / r.width); return Math.round((x-pad)/(W-pad*2)*(P.length-1)); };
+      ch.onpointerdown = e => { ch.setPointerCapture?.(e.pointerId); set(at(e), true); };
+      ch.onpointermove = e => { if (e.pointerType === "mouse" || e.buttons) set(at(e), true); };
+      ch.onpointerleave = () => set(P.length-1, false);
+      ch.onpointerup = e => { if (e.pointerType !== "mouse") set(P.length-1, false); };
+      ch.onkeydown = e => {
+        if (e.key === "ArrowLeft") set(idx-1, true); else if (e.key === "ArrowRight") set(idx+1, true);
+        else if (e.key === "Home") set(0, true); else if (e.key === "End" || e.key === "Escape") set(P.length-1, e.key !== "Escape");
+        else return; e.preventDefault();
+      };
+    };
+    draw();
+  });
+}
+
+// ── 한 번만 붙이는 이벤트(위임) ──
+document.addEventListener("click", e => {
+  const lg = e.target.closest("[data-donut-excl]");
+  if (lg) {
+    const t = lg.dataset.donutExcl, k = lg.dataset.donutKey, box = (donutExcl[t] = donutExcl[t] || {});
+    if (!box[k]) { const legend = lg.closest(".donut-legend"); const on = legend ? legend.querySelectorAll('[aria-pressed="true"]').length : 2; if (on <= 1) return; }
+    box[k] = !box[k]; render(); return;
+  }
+  const tr = e.target.closest("[data-trend]"); if (tr) { trendRange = Number(tr.dataset.trend)||0; render(); return; }
+  if (e.target.closest("[data-bridge-dep]")) { bridgeNoDep = !bridgeNoDep; render(); return; }
+  if (e.target.closest("#btn-add-limit")) { ST.limits.push({ id:"lim"+Date.now(), acc:"all", keys:"", kind:"max", pct:30 }); saveData(); render(); return; }
+  const del = e.target.closest("[data-lim-del]"); if (del) { ST.limits = ST.limits.filter(l => l.id !== del.dataset.limDel); saveData(); render(); return; }
+});
+document.addEventListener("change", e => {
+  const f = e.target.closest("[data-lim-f]"); if (!f) return;
+  const l = ST.limits.find(x => x.id === f.dataset.limId); if (!l) return;
+  const k = f.dataset.limF;
+  l[k] = k === "pct" ? Math.max(0, Math.min(100, Number(f.value)||0)) : (k === "keys" ? safeTxt(f.value.trim()) : f.value);
+  saveData(); render();
+});
+let _trendResize; window.addEventListener("resize", () => { clearTimeout(_trendResize); _trendResize = setTimeout(mountTrend, 150); });
 
 // ─── 전체 현황 ───────────────────────────────────────────────
 function buildOverview() {
@@ -2072,6 +2406,9 @@ function buildOverview() {
     +(profit!=null?'<div style="font-size:13px;font-weight:600;color:'+(profit>=0?'#f04452':'#3182f6')+';margin-top:4px">'+fProfit(profit)+'</div>':"")
     +(missingPrice?'<div style="font-size:10px;color:#f59e0b;margin-top:4px">⚠️ 일부 종목은 현재가를 못 받아와서 원가로 임시 반영됐어요</div>':"")
     +'</div>'
+    +buildLimitsCard()
+    +buildBridgeCard()
+    +buildTrendCard()
     +buildOverviewDepositSection()
     +buildDonutSwitch("overview", {label:"종목", title:"전체 종목별 비중", items:allItemsWithCash}, {label:"섹터", title:"섹터 비중", items:secItems});
 }
@@ -3745,6 +4082,9 @@ function restoreFocusedInput(saved) {
 const SAFE_MAP = {"<":"＜", ">":"＞", '"':"＂"};
 const safeTxt = s => typeof s === "string" ? s.replace(/[<>"]/g, c => SAFE_MAP[c]) : s;
 function sanitizeState() {
+  if (!Array.isArray(ST.limits)) ST.limits = [];
+  if (!Array.isArray(ST.daily)) ST.daily = [];
+  for (const l of ST.limits) l.keys = safeTxt(l.keys);
   for (const acc of (ST.accounts || [])) {
     acc.name = safeTxt(acc.name);
     for (const it of (acc.items || [])) {
@@ -3786,7 +4126,7 @@ function render() {
   sanitizeState();
   const _formSave = captureFormState();
   const _focusSave = captureFocusedInput();
-  try { document.getElementById("app").innerHTML=buildPage(); bindEvents(); }
+  try { document.getElementById("app").innerHTML=buildPage(); bindEvents(); mountTrend(); }
   catch(e) { document.getElementById("app").innerHTML='<div style="padding:20px;color:#f04452;font-size:13px">오류: '+e.message+'<br><pre style="font-size:10px;color:#b0b0ba;white-space:pre-wrap">'+e.stack+'</pre></div>'; }
   restoreFormState(_formSave);
   restoreFocusedInput(_focusSave);
