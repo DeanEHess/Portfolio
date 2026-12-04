@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/hooks/ko_lint.py\"; [ ! -f \"$f\" ] || python3 -I \"$f\" --hook"
+          }
+        ]
+      }
+    ]
+  }
+}
