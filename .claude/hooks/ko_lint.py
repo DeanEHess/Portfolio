@@ -20,6 +20,7 @@ INLINE_SKIP = re.compile(r"`[^`\n]*`|\]\([^)\n]*\)|<https?://[^>\n]*>|https?://\
 TILDE = re.compile(r"(?<![\\~])~(?![~/])")   # \~, ~~, ~/경로 는 통과
 EMDASH = re.compile(r"—")
 EMDASH_OK = re.compile(r"엠대시\(—\)|\(—\)")  # 규칙 문장이 기호 자체를 가리키는 경우
+MIDDOT_REPOS = ("Private-Financial-Advisor",)   # 가운데점 나열도 검사하는 저장소
 MIDDOT = re.compile(r"[가-힣A-Za-z0-9]+(?:\s*·\s*[가-힣A-Za-z0-9]+){1,}")
 
 
@@ -77,6 +78,9 @@ def hook(middot):
     path = ti.get("file_path") or ti.get("notebook_path") or ""
     if not path.endswith(".md"):
         return 0
+    # 여러 저장소를 한 세션에 붙이면 위 폴더의 훅 하나가 모든 저장소를 맡으므로, 경로로 판단한다.
+    if any(f"/{r}/" in path for r in MIDDOT_REPOS):
+        middot = True
     if "content" in ti:                     # Write: 파일 전체
         parts = [ti["content"]]
     elif "edits" in ti:                     # MultiEdit
