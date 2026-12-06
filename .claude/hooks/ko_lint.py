@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """한국어 표기 검사: 맨 물결표(~), 엠대시(—), 가운데점(·) 나열을 찾는다.
 
-원본은 Learning/productivity/ko-lint/ko_lint.py 하나다. 각 저장소의
+원본은 Learning/productivity/hooks/ko_lint.py 하나다. 각 저장소의
 .claude/hooks/ko_lint.py는 이 파일의 사본이므로 원본을 고친 뒤 sync.sh로 복사한다.
 
 쓰는 법
