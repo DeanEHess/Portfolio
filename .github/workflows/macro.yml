@@ -1,0 +1,27 @@
+# 지표 탭 데이터(data/macro.json)를 하루 한 번 갱신한다. 비밀 값은 쓰지 않는다.
+name: 지표 갱신
+on:
+  schedule:
+    - cron: "17 22 * * *" # 한국 시간 오전 7시 17분(미국 장 마감 뒤)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/fetch_macro.py, .github/workflows/macro.yml]
+permissions:
+  contents: write
+concurrency: macro
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_macro.py
+      - run: |
+          git add data/macro.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: 지표 갱신"
+          git pull --rebase origin main
+          git push

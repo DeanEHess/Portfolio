@@ -238,6 +238,23 @@
     .u096-rg button { position:relative; flex:1; height:30px; border:0; padding:0; background:transparent; font-size:12px; font-weight:800; color:#8d8d98; cursor:pointer; transition:color .2s; }
     .u096-rg button[aria-pressed="true"] { color:var(--text); }
     .u096-rg button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; border-radius:10px; }
+    /* 지표 탭 */
+    .mac-h { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:22px 2px 10px; font-size:17px; font-weight:800; }
+    .mac-h small { font-size:11px; font-weight:500; color:var(--muted-1); }
+    .mac-g { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+    .mac-c { min-width:0; background:var(--card); border-radius:18px; padding:14px 14px 12px; display:flex; flex-direction:column; }
+    .mac-c.hit { box-shadow:inset 0 0 0 1.5px #f59e0b; }
+    .mac-n { font-size:12px; font-weight:600; color:var(--muted-3); }
+    .mac-v { margin-top:3px; font-size:21px; font-weight:800; letter-spacing:-.03em; }
+    .mac-v small { margin-left:2px; font-size:12px; font-weight:600; color:var(--muted-1); }
+    .mac-s { margin-top:2px; min-height:15px; font-size:11px; color:var(--muted-1); }
+    .mac-sp { display:block; width:100%; height:34px; margin:8px 0 6px; overflow:visible; }
+    .mac-sp path { fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+    .mac-sp line { stroke:var(--muted-2); stroke-width:1; stroke-dasharray:2 4; vector-effect:non-scaling-stroke; }
+    .mac-f { margin-top:auto; font-size:10.5px; line-height:1.5; color:var(--muted-1); }
+    .mac-f b { color:var(--text); font-weight:700; }
+    .mac-w { color:#f59e0b; font-weight:700; }
+    .mac-src { margin:20px 2px 0; font-size:10.5px; line-height:1.6; color:var(--muted-1); }
     @media (prefers-reduced-motion:reduce) {
       .ux-tok, .ux-tok *, .u097-it { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
     }
@@ -1122,6 +1139,93 @@ async function fetchMissingSectors() {
     localStorage.setItem("sector_cache",JSON.stringify(sectorCache));
     render();
   } catch {}
+}
+
+// ─── 지표 탭 ─────────────────────────────────────────────────
+// data/macro.json은 깃허브 액션이 하루 한 번 만든다(tools/fetch_macro.py). 시장 가격은 Worker로 실시간 조회한다.
+// 위기 단계 같은 개인 규칙은 이 공개 저장소에 적지 않는다. 저장소 동기화를 켠 기기에서만 개인 저장소의 tools/rules.json을 읽는다.
+const MACRO_TAB = "@macro"; // 계좌 id와 겹치지 않는 이름
+const MACRO_LIVE = ["^NDX","^VIX","DX-Y.NYB","JPY=X","BZ=F","GC=F"];
+// u: 단위, d: 소수 자릿수, f: 주기(m 월, q 분기, w 주, d 일), k: 값에 곱할 수, sg: 부호 표시, zero: 0 기준선, live: 실시간 심볼
+const MACRO_GROUPS = [
+  ["물가", "전년 대비", [
+    {id:"cpi", n:"CPI", u:"%", d:1, f:"m"}, {id:"core_cpi", n:"근원 CPI", u:"%", d:1, f:"m"},
+    {id:"pce", n:"PCE", u:"%", d:1, f:"m"}, {id:"core_pce", n:"근원 PCE", u:"%", d:1, f:"m"},
+    {id:"core_ppi", n:"근원 PPI", u:"%", d:1, f:"m"}, {id:"bei10", n:"10년 기대인플레이션", u:"%", d:2, f:"d"}]],
+  ["금리", "", [
+    {id:"fed", n:"기준금리(상단)", u:"%", d:2, f:"step"}, {id:"us2", n:"미국 2년물", u:"%", d:2, f:"d"},
+    {id:"us10", n:"미국 10년물", u:"%", d:2, f:"d"}, {id:"us30", n:"미국 30년물", u:"%", d:2, f:"d"},
+    {id:"curve", n:"장단기 금리차(10년-2년)", u:"%p", d:2, f:"d", sg:1, zero:1}, {id:"real10", n:"10년물 실질금리", u:"%", d:2, f:"d"}]],
+  ["고용과 소비", "", [
+    {id:"unemp", n:"실업률", u:"%", d:1, f:"m"}, {id:"payrolls", n:"비농업 고용 증감", u:"만 명", d:1, f:"m", k:0.1, sg:1, zero:1},
+    {id:"claims", n:"신규 실업수당 청구", u:"만 건", d:1, f:"w", k:0.0001}, {id:"retail", n:"소매판매(전월 대비)", u:"%", d:1, f:"m", sg:1, zero:1},
+    {id:"sentiment", n:"미시간대 소비자심리", u:"", d:1, f:"m", s:"FRED는 한 달 늦게 공개"}, {id:"gdp", n:"실질 GDP(연율)", u:"%", d:1, f:"q", sg:1, zero:1}]],
+  ["신용", "높을수록 자금 조달이 어렵다", [
+    {id:"baa", n:"회사채 스프레드(Baa-10년)", u:"%p", d:2, f:"d"}, {id:"nfci", n:"금융여건지수(NFCI)", u:"", d:2, f:"w", sg:1, zero:1}]],
+  ["시장", "실시간 조회", [
+    {id:"ndx", n:"나스닥100", u:"", d:0, live:"^NDX"}, {id:"vix", n:"VIX", u:"", d:1, f:"d", live:"^VIX"},
+    {id:"dxy", n:"달러지수", u:"", d:1, live:"DX-Y.NYB"}, {id:"usdjpy", n:"달러/엔", u:"엔", d:1, f:"d", live:"JPY=X"},
+    {id:"brent", n:"브렌트유", u:"달러", d:1, f:"d", live:"BZ=F"}, {id:"gold", n:"금(선물)", u:"달러", d:0, live:"GC=F"}]],
+];
+const MACRO_STALE_DAYS = {m:100, q:225, w:24, d:16, step:8}; // 기준일이 이보다 오래되면 갱신이 멈춘 것으로 본다
+let macroData = null, macroErr = false, macroLive = {}, macroLiveAt = null, macroRules = null, macroAt = 0, macroBusy = false;
+async function loadMacro(force) {
+  if (macroBusy || (!force && Date.now() - macroAt < 10*60*1000)) return;
+  macroBusy = true; macroAt = Date.now();
+  const token = ghToken(), repo = ghRepo();
+  await Promise.all([
+    fetchWithTimeout("data/macro.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ macroData=d; macroErr=false; }).catch(()=>{ macroErr=!macroData; }),
+    fetchWithTimeout(WORKER+"?type=us&symbols="+encodeURIComponent(MACRO_LIVE.join(","))).then(r=>r.json()).then(d=>{ if(Object.keys(d.prices||{}).length){ macroLive=d.prices; macroLiveAt=new Date(); } }).catch(()=>{}),
+    token && repo && curProfile === LIVE_PROFILE
+      ? fetch("https://api.github.com/repos/"+repo+"/contents/tools/rules.json?ref="+GH_BRANCH, { headers:{ "Authorization":"Bearer "+token, "Accept":"application/vnd.github.raw+json" } })
+          .then(r=>r.ok?r.json():null).then(d=>{ macroRules=d; }).catch(()=>{}) : (macroRules=null),
+  ]);
+  macroBusy = false;
+  if (tab === MACRO_TAB) render();
+}
+const macNum = (v, c) => { const x = v*(c.k||1), t = x.toLocaleString("ko-KR",{minimumFractionDigits:c.d,maximumFractionDigits:c.d}); return (c.sg && x>0 && !/^0([.]0*)?$/.test(t) ? "+" : "") + t.replace(/^-(0([.]0*)?)$/,"$1"); };
+function macDate(s, f) {
+  const [y,m,d] = s.split("-").map(Number);
+  return f==="m" ? m+"월" : f==="q" ? y+"년 "+Math.ceil(m/3)+"분기" : m+"/"+d+(f==="w"?" 주":"");
+}
+function macSpark(p, c) {
+  if (p.length < 3) return "";
+  const v = p.map(x=>x[1]), lo = Math.min(...v, ...(c.zero?[0]:[])), hi = Math.max(...v, ...(c.zero?[0]:[])), h = hi-lo || 1;
+  const t = p.map(x=>Date.parse(x[0])), X = i=>((t[i]-t[0])/(t[t.length-1]-t[0])*100).toFixed(1), Y = z=>(32-(z-lo)/h*30).toFixed(1);
+  const path = v.map((z,i)=>(i?(c.f==="step"?"H"+X(i)+"V"+Y(z):"L"+X(i)+" "+Y(z)):"M"+X(i)+" "+Y(z))).join("");
+  return '<svg class="mac-sp" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">'+(c.zero&&lo<0&&hi>0?'<line x1="0" x2="100" y1="'+Y(0)+'" y2="'+Y(0)+'"/>':'')+'<path d="'+path+'"/></svg>';
+}
+// 개인 규칙(기준 고점, 위기 단계)이 있을 때만 나스닥100 낙폭과 다음 단계까지 남은 거리를 보여 준다.
+function macNdxNote(price) {
+  const c = macroRules?.crisis, high = Number(c?.reference_high?.close);
+  if (!price || !high || curProfile !== LIVE_PROFILE) return null;
+  const dd = (price/Math.max(high,price)-1)*100, st = (c.stages||[]).map(s=>Number(s.drawdown_pct)).filter(isFinite).sort((a,b)=>b-a);
+  const hit = st.filter(s=>dd<=s).pop(), next = st.find(s=>dd>s);
+  return { sub:"고점 대비 "+dd.toFixed(1)+"%", hit:hit!=null,
+    foot:(hit!=null?'<span class="mac-w">'+hit+'% 단계 도달</span><br>':'')+(next!=null?"다음 단계 "+next+"%까지 <b>"+(dd-next).toFixed(1)+"%p</b> ("+Math.round(high*(1+next/100)).toLocaleString()+")":"") };
+}
+function macCard(c) {
+  const it = macroData?.items?.[c.id], p = it?.p || [], last = p[p.length-1], live = c.live ? Number(macroLive[c.live]) : 0;
+  if (!last && !live) return '<div class="mac-c"><div class="mac-n">'+c.n+'</div><div class="mac-v" style="color:#63636e">—</div><div class="mac-f">받지 못했어요</div></div>';
+  const cur = live || last[1], foot = [], note = c.id==="ndx" ? macNdxNote(live) : null;
+  let sub = c.s || "";
+  if (note) { sub = note.sub; if (note.foot) foot.push(note.foot); }
+  if (it?.mom) sub = "전월 대비 "+(it.mom[1]>0?"+":"")+it.mom[1].toFixed(1)+"%";
+  // 직전 값: 실시간 값이면 마지막 종가, 기준금리면 바뀌기 전 금리, 나머지는 바로 앞 발표치
+  const prev = live ? last : c.f==="step" ? [...p].reverse().find(x=>x[1]!==last[1]) : p[p.length-2];
+  if (last && !live) foot.push("<b>"+macDate(last[0],c.f==="step"?"d":c.f)+"</b> 기준");
+  if (prev) foot.push((live?"종가 ":"직전 ")+macNum(prev[1],c)+" ("+macDate(prev[0],c.f==="step"?"d":c.f)+")");
+  if (["m","q","w","step"].includes(c.f) && c.id!=="nfci") { const nx = macroData.next?.[c.id]; foot.push(nx ? "다음 "+(c.f==="step"?"FOMC ":"발표 ")+"<b>"+macDate(nx,"d")+"</b>" : "다음 발표 일정 공개 전"); }
+  if (last && !live && Date.now()-Date.parse(last[0]) > MACRO_STALE_DAYS[c.f]*86400000) foot.push('<span class="mac-w">갱신이 멈춘 값이에요</span>');
+  return '<div class="mac-c'+(note?.hit?" hit":"")+'"><div class="mac-n">'+c.n+'</div><div class="mac-v">'+macNum(cur,c)+(c.u?'<small>'+c.u+'</small>':'')+'</div><div class="mac-s">'+sub+'</div>'+macSpark(p,c)+'<div class="mac-f">'+foot.join("<br>")+'</div></div>';
+}
+function buildMacro() {
+  if (macroErr && !macroLiveAt) return '<div class="card" style="font-size:13px;color:#b0b0ba">지표를 불러오지 못했어요. 위의 ↻ 버튼을 눌러 다시 시도해 주세요.</div>';
+  if (!macroData && !macroLiveAt) return '<div class="card" style="font-size:13px;color:#b0b0ba">지표를 불러오는 중이에요.</div>';
+  const at = macroLiveAt ? macroLiveAt.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 조회" : "시세를 받지 못했어요";
+  return MACRO_GROUPS.map(([t,s,cs])=>'<div class="mac-h">'+t+'<small>'+(t==="시장"?at:s)+'</small></div><div class="mac-g">'+cs.map(macCard).join("")+'</div>').join("")
+    +'<div class="mac-src">추세선은 최근 약 1년(GDP는 8개 분기)이에요. 날짜는 미국 기준이에요.'+(macroData?.updated?" 지표 갱신 "+new Date(macroData.updated).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+".":"")
+    +'<br>출처: FRED(세인트루이스 연은). BLS, BEA, 미국 인구조사국, 미국 노동부, 연준, 미시간대, Moody\'s, Cboe, EIA 자료. 발표 일정은 뉴욕 연은과 연준. 시장 가격은 야후 파이낸스.</div>';
 }
 
 // ─── 깃허브 저장소 동기화 (매매기록·근거 영구 보관) ─────────────
@@ -2912,7 +3016,7 @@ function syncStatusLineHtml() {
 
 function buildPage() {
   const subStr=loading?"⟳ 갱신 중...":fetchError?"⚠️ 갱신 실패 · ↻ 눌러 재시도":(lastUp?lastUp.toLocaleTimeString("ko-KR")+" 기준":"—");
-  const tabHtml=['<button class="tab'+(tab==="overview"?" on":"")+'" data-tab="overview"'+(editMode?' draggable="true" data-drag="overview"':'')+'>'+( editMode?'<span style="font-size:9px;color:#8d8d98;margin-right:3px">⠿</span>':'')+'전체</button>']
+  const tabHtml=['<button class="tab'+(tab==="overview"?" on":"")+'" data-tab="overview"'+(editMode?' draggable="true" data-drag="overview"':'')+'>'+( editMode?'<span style="font-size:9px;color:#8d8d98;margin-right:3px">⠿</span>':'')+'전체</button>','<button class="tab'+(tab===MACRO_TAB?" on":"")+'" data-tab="'+MACRO_TAB+'">지표</button>']
     .concat(ST.accounts.map(a=>'<button class="tab'+(tab===a.id?" on":"")+'" data-tab="'+a.id+'" style="'+(tab===a.id?"background:"+a.color+";color:#fff":"")+';"'+(editMode?' draggable="true" data-drag="'+a.id+'"':'')+'>'+( editMode?'<span style="font-size:9px;color:#8d8d98;margin-right:3px">⠿</span>':'')+a.name+'</button>')).join("");
   const activeAcc=ST.accounts.find(a=>a.id===tab);
   const profileUI=editMode
@@ -2935,6 +3039,7 @@ function buildPage() {
     +syncBannerHtml()+backupBannerHtml()+emptyRestoreHintHtml()
     +'<div class="tabs">'+tabHtml+'</div>'
     +(tab==="overview"?buildOverview():"")
+    +(tab===MACRO_TAB?buildMacro():"")
     +(activeAcc?buildAccountSection(activeAcc):"")
     +'<div style="height:32px"></div>'
     +buildModal()
@@ -4144,7 +4249,7 @@ function bindEvents() {
   $("thesis-close")?.addEventListener("click",()=>{ thesisViewModal=null; render(); });
   $("thesis-modal-bg")?.addEventListener("click",e=>{ if(e.target.id==="thesis-modal-bg"){thesisViewModal=null;render();} });
   $("btn-tutorial")?.addEventListener("click",()=>{ tutorialStep=0; render(); });
-  $("btn-refresh")?.addEventListener("click",fetchAll);
+  $("btn-refresh")?.addEventListener("click",()=>{ fetchAll(); if(tab===MACRO_TAB) loadMacro(true); });
   $("btn-cloud-save")?.addEventListener("click", ()=>cloudSave(false));
   $("btn-cloud-load")?.addEventListener("click", ()=>{ dataMenuOpen=false; cloudLoad(); });
   $("btn-phrase-set")?.addEventListener("click", ()=>{ dataMenuOpen=false; setRecoveryPhrase(); });
@@ -4231,7 +4336,7 @@ function bindEvents() {
   $("modal-confirm")?.addEventListener("click",()=>{ const name=($("modal-name")?.value||"").trim()||ACCOUNT_TYPES[modalType].label; const id="a"+Date.now(); const acc={id,name,type:modalType,color:modalColor,items:modalType==="cash"?[{id:"ca"+Date.now(),n:"현금",a:0}]:[],alreadyInvested:!!$("modal-already-invested")?.checked}; if(modalType==="mixed"){acc.cashKrw=0;acc.cashUsd=0;} ST.accounts.push(acc); tab=id; showModal=false; render(); });
 
   // 탭
-  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render();}));
+  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render();if(tab===MACRO_TAB)loadMacro();}));
 
   // 탭 드래그
   if (editMode) {
@@ -4418,7 +4523,7 @@ document.addEventListener("keydown", e=>{
 try { if (!localStorage.getItem(TUTORIAL_SEEN_KEY)) tutorialStep = 0; } catch {}
 render();
 fetchAll();
-setInterval(()=>{ if (!document.hidden) fetchAll(); },60000);
+setInterval(()=>{ if (!document.hidden) { fetchAll(); if (tab===MACRO_TAB) loadMacro(); } },60000);
 // 모바일에서 백그라운드로 갔다가 돌아왔을 때, 직전 시세 갱신이 실패/미완료 상태였다면 자동 재시도
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && !loading && (fetchError || !usdKrw || !lastUp || Date.now() - lastUp.getTime() > 60000)) fetchAll();

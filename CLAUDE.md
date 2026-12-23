@@ -6,6 +6,7 @@
 
 - `index.html`: 앱 전체(HTML, CSS, JS)가 들어 있는 단일 파일. 약 280KB.
 - `sw.js`: 같은 출처 정적 파일만 네트워크 우선으로 캐시하는 서비스 워커. 시세와 GitHub API 요청은 건드리지 않는다.
+- `tools/fetch_macro.py`, `data/macro.json`, `.github/workflows/macro.yml`: 지표 탭 데이터. JSON은 자동으로 만들어지므로 직접 고치지 않는다.
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png`: 홈 화면 설치용.
 
 ## 수정 규칙
@@ -14,7 +15,9 @@
 - **화면에 보이는 변경은 `sw.js`의 캐시 이름(`portfolio-vN`)을 하나 올린다.** 옛 캐시를 정리하는 기준이 이 값이다.
 - **시세 프록시의 `kv-save`, `kv-load`는 시세 조회 외 용도로 건드리지 않는다.** 클라우드 백업은 클라이언트에서 종단간 암호화하는 구조라 이 방식을 유지한다.
 - **GitHub 동기화 토큰(`gh_sync_token`)과 암호화 키(`asset_enc_key`)는 코드, 문서, 커밋 메시지, 테스트 데이터에 넣지 않는다.** 실제 계좌 값이나 종목 수량도 예시 데이터에 쓰지 않는다.
-- 공개 저장소일 수 있으므로 개인 재무 정보가 들어간 파일을 추가하지 않는다.
+- 공개 저장소이므로 개인 재무 정보가 들어간 파일을 추가하지 않는다. 위기 매수 단계 같은 개인 규칙도 코드에 적지 않고, 개인 저장소의 `tools/rules.json`에서 읽는다.
+- **지표를 추가할 때는 FRED 시리즈 페이지의 저작권 표시를 먼저 본다.** "Pre-Approval Required"(ICE BofA 스프레드, 나스닥100 등)는 재게시할 수 없으므로 `data/macro.json`에 넣지 않는다.
+- FOMC 날짜는 `tools/fetch_macro.py`에 직접 적혀 있다. 해마다 연말에 다음 해 날짜를 추가한다.
 
 ## 확인 방법
 
