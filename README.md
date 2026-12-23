@@ -1,5 +1,7 @@
 # 자산 대시보드
 
+> **바로 가기: [https://deanehess.github.io/Portfolio/](https://deanehess.github.io/Portfolio/)**
+
 개인용 자산/포트폴리오 트래커입니다. 빌드나 서버 없이 `index.html` 하나로 동작하는 웹앱입니다.
 
 ## 왜 만들었나
